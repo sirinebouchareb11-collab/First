@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First, la première douceur à Oran</title>
+<meta name="claude:search" content="Boutique en ligne de First, pâtisserie fine sur commande à Oran. On commande en quatre étapes : choisir son dessert, son format, ses finitions et envoyer la commande par WhatsApp. Cookies fourrés, tiramisu, cake Dubaï et grands formats pour la famille. Style calme et luxueux, bordeaux, crème et or.">
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Veiran";src:local("Veiran Regular"),local("Veiran")}
+@font-face{font-family:"Walkway Rounded";src:local("Walkway Rounded"),local("Walkway Rounded Regular")}
+:root{--bg:#F6F1E9;--ink:#142841;--card:#E5DED2;--line:#D2C8B8;--mure:#490B1A;--gold:#C9A978;--sel:#DDE3EB;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0C1828;--ink:#E5DED2;--card:#142841;--line:#27405F;--mure:#C9A978;--sel:#1D3453;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0C1828;--ink:#E5DED2;--card:#142841;--line:#27405F;--mure:#C9A978;--sel:#1D3453;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Walkway Rounded",Nunito,system-ui,sans-serif;padding-bottom:110px}
+button,input,textarea{font:inherit;color:inherit}
+.hero{position:relative;overflow:hidden;background:#490B1A;color:#E5DED2;margin:14px;border-radius:36px;text-align:center;padding:64px 22px 56px}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.14}
+.hero>div{position:relative}
+.wm{font:400 clamp(4.4rem,18vw,8rem)/1 Veiran,"Gilda Display",Georgia,serif;color:var(--gold);letter-spacing:.02em}
+.tag{font-size:.95rem;margin-top:8px}
+.hero p{max-width:36ch;margin:18px auto 28px}
+.btn{display:inline-block;background:#E5DED2;color:#490B1A;padding:13px 30px;border:0;border-radius:99px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.dk{background:#490B1A;color:#E5DED2}
+.flow,#admin{max-width:560px;margin:34px auto 0;padding:0 22px}
+#admin{display:none}
+.adm .hero,.adm .flow,.adm .bar,.adm footer{display:none}
+.adm #admin{display:block}
+.prog{display:flex;align-items:center;margin-bottom:22px}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;font-weight:700;flex:none;background:var(--card);color:var(--ink);opacity:.7}
+.dot.done{background:#490B1A;color:#E5DED2;opacity:1}
+.dot.now{background:#798DA6;color:#142841;opacity:1;outline:2px solid var(--ink);outline-offset:2px}
+.ln{flex:1;height:1px;background:var(--ink);opacity:.5;margin:0 6px}
+.st{font-size:.82rem;font-weight:700;margin-bottom:6px}
+h2{font-size:1.9rem;line-height:1.15;color:var(--mure);margin-bottom:6px;font-weight:700}
+.sub{opacity:.85;margin-bottom:6px}
+.back{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font-size:.9rem;margin-bottom:6px}
+.q{font-weight:700;margin:22px 0 12px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px;cursor:pointer}
+.opt b{display:flex;justify-content:space-between;gap:10px;font-size:1.05rem}
+.opt em{font-style:normal;font-weight:600;white-space:nowrap}
+.opt span{font-size:.92rem;opacity:.85}
+.opt.on{border-color:var(--mure);background:var(--sel);box-shadow:0 0 0 1px var(--mure)}
+.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.qty{display:flex;align-items:center;gap:18px;font-weight:700}
+.qty button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:1.2rem}
+label{display:block;margin-top:18px;font-weight:700;font-size:.92rem}
+input,textarea{width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);font-weight:400}
+input[type=checkbox]{width:auto;margin-right:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hint{font-size:.85rem;opacity:.8;margin-top:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.bar>div{pointer-events:auto;width:100%;max-width:560px;background:#798DA6;color:#142841;border-radius:26px;padding:12px 12px 12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+.bar strong{display:block;font-size:1.15rem;line-height:1.2}
+.bar small{font-size:.8rem}
+.go{background:#490B1A;color:#E5DED2;border-radius:99px;padding:13px 26px;font-weight:700;text-decoration:none;cursor:pointer}
+.go.off{opacity:.45;pointer-events:none}
+footer{text-align:center;margin:60px 22px 14px;font-size:.9rem;opacity:.85}
+.pr{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.pr img,.pr i{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--card);flex:none}
+.pr div{flex:1;min-width:0}
+.pr small{display:block;opacity:.8}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.act button,.sm{background:none;border:1.5px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer;font-size:.85rem}
+.fr{display:grid;grid-template-columns:1fr 100px;gap:8px;padding:12px;border:1.5px solid var(--line);border-radius:16px;margin-top:10px}
+.fr input{margin:0}
+.fr .w2{grid-column:1/-1}
+.msg{margin-top:14px;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg aria-hidden="true"><defs><pattern id="p" width="190" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><text x="8" y="40" font-family="Veiran,Gilda Display,Georgia,serif" font-size="30" fill="#E5DED2" letter-spacing="2">First</text><text x="102" y="90" font-family="Veiran,Gilda Display,Georgia,serif" font-size="30" fill="#E5DED2" letter-spacing="2">First</text></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+<div>
+<div class="wm">First</div>
+<div class="tag">Pour ceux qui comptent.</div>
+<p>Des douceurs fines, préparées à Oran sur commande, 48 heures à l’avance.</p>
+<a class="btn" href="#flow">Commencer ma commande</a>
+</div>
+</header>
+<main class="flow" id="flow"></main>
+<footer>La première, à Oran. Pâtisserie sur commande.</footer>
+<div class="bar"><div><span><strong id="price"></strong><small id="stp"></small></span><a class="go" id="go" href="#" role="button"></a></div></div>
+<script src="config.js"></script>
+<script>
+const NUMERO=(window.FIRST||{}).NUMERO||""; // numéro WhatsApp au format 213XXXXXXXXX
+const PACK=[{id:"cadeau",n:"Boîte cadeau First",d:"Papier de soie et petit mot « Merci ! » dans la boîte."},{id:"simple",n:"Emballage simple",d:"Pour vous, sans coffret cadeau."}];
+let P=[];
+const s={step:1,item:"",fmt:"",qty:1,pack:"",note:"",date:"",nom:""};
+const $=q=>document.querySelector(q);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=p=>p?String(p).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" DA":"";
+const itm=()=>P.find(x=>x.id===s.item);
+const fmtOf=()=>{const i=itm();return i&&i.f[+s.fmt]};
+const ok=()=>[0,!!itm(),!!fmtOf()&&s.qty>0,!!s.pack&&!!s.date,!!s.nom.trim()][s.step];
+const src=p=>/^https:\/\//.test(p||"")?esc(p):"";
+const opt=(a,id,n,d,on,extra,pr)=>`<button class="opt${on?" on":""}" data-${a}="${esc(id)}">${extra||""}<b><span>${esc(n)}</span>${pr?`<em>${pr}</em>`:""}</b><span>${esc(d)}</span></button>`;
+function render(){
+const dots=[1,2,3,4].map(i=>`<div class="dot ${i<s.step?"done":i===s.step?"now":""}">${i<s.step?"✓":i}</div>`).join('<div class="ln"></div>');
+const T=["","Choisissez votre douceur","Choisissez le format","Faites-en un cadeau","Votre commande"];
+const S=["","Chaque dessert est préparé à la commande.","Combien de personnes à table ?","Emballage, petit mot et date souhaitée.","Vérifiez, puis envoyez-la sur WhatsApp."];
+let h=`<div class="prog">${dots}</div><div class="st">Étape ${s.step} sur 4</div><h2>${T[s.step]}</h2><p class="sub">${S[s.step]}</p>`;
+if(s.step>1)h+=`<button class="back" data-back="1">Retour</button>`;
+if(s.step===1)h+=P.length?P.map(k=>opt("item",k.id,k.name,k.desc,s.item===k.id,src(k.photo)?`<img class="ph" src="${src(k.photo)}" alt="">`:"")).join(""):'<p class="hint">De nouvelles douceurs arrivent bientôt.</p>';
+if(s.step===2)h+=`<p class="q">Quel format ?</p>`+itm().f.map((f,i)=>opt("fmt",i,f.n,f.d,s.fmt!==""&&+s.fmt===i,"",money(f.p))).join("")+`<p class="q">Combien ?</p><div class="qty"><button data-q="-1" aria-label="Moins">−</button>${s.qty}<button data-q="1" aria-label="Plus">+</button></div>`;
+if(s.step===3)h+=`<p class="q">Quel emballage ?</p>`+PACK.map(p=>opt("pack",p.id,p.n,p.d,s.pack===p.id)).join("")+`<label>Votre petit mot (facultatif)<textarea id="note" rows="2">${esc(s.note)}</textarea></label><label>Date souhaitée<input id="date" type="date" value="${esc(s.date)}"></label><p class="hint">Au moins 48 heures à l’avance.</p>`;
+if(s.step===4){const f=fmtOf();h+=`<div class="row"><span>${s.qty} × ${esc(itm().name)}, ${esc(f.n.toLowerCase())}</span></div><div class="row"><span>${esc(PACK.find(p=>p.id===s.pack).n)}</span></div><div class="row"><span>Pour le ${esc(s.date)}</span></div>${s.note?`<div class="row"><span>Petit mot : ${esc(s.note)}</span></div>`:""}<label>Votre prénom<input id="nom" autocomplete="given-name" value="${esc(s.nom)}"></label><p class="hint">Le prix et la livraison à Oran sont confirmés avec vous sur WhatsApp.</p>`}
+$("#flow").innerHTML=h;
+const d=$("#date");if(d){const m=new Date();m.setDate(m.getDate()+2);d.min=m.toISOString().slice(0,10)}
+bar();
+}
+function bar(){
+const f=fmtOf(),p=f&&f.p?money(f.p*s.qty):"Prix sur commande";
+$("#price").textContent=s.step>1&&f?p:"First";
+$("#stp").textContent=s.step>1&&f?s.qty+" × "+f.n:"Étape 1 sur 4";
+const g=$("#go");g.textContent=s.step===4?"Envoyer":"Continuer";g.classList.toggle("off",!ok());
+if(s.step===4&&ok()){const msg="Bonjour, je souhaite passer commande :\n- "+s.qty+" × "+itm().name+" ("+f.n+")\n- "+PACK.find(x=>x.id===s.pack).n+(s.note?"\n- Petit mot : "+s.note:"")+"\n\nDate souhaitée : "+s.date+"\nPrénom : "+s.nom+"\n\nMerci !";g.href="https://wa.me/"+NUMERO+"?text="+encodeURIComponent(msg);g.target="_blank";g.rel="noopener"}else{g.href="#";g.removeAttribute("target")}
+}
+document.addEventListener("click",e=>{
+const b=e.target.closest("[data-item],[data-fmt],[data-pack],[data-q],[data-back],#go");if(!b)return;
+const D=b.dataset,top=()=>window.scrollTo(0,document.getElementById("flow").offsetTop-20);
+if(D.item){if(s.item!==D.item){s.item=D.item;s.fmt=itm().f.length===1?"0":""}render()}
+else if(D.fmt!==undefined){s.fmt=D.fmt;render()}
+else if(D.pack){s.pack=D.pack;render()}
+else if(D.q){s.qty=Math.max(1,s.qty+ +D.q);render()}
+else if(D.back){s.step--;render();top()}
+else if(b.id==="go"){if(s.step<4){e.preventDefault();if(ok()){s.step++;render();top()}}else if(!ok())e.preventDefault()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="note")s.note=e.target.value;if(e.target.id==="date")s.date=e.target.value;if(e.target.id==="nom")s.nom=e.target.value;if(["note","date","nom"].includes(e.target.id))bar()});
+$("#flow").innerHTML='<p class="hint">Chargement de la carte…</p>';bar();
+const F=window.FIRST||{};
+if(!F.SUPABASE_URL||!F.SUPABASE_ANON_KEY){$("#flow").innerHTML='<p class="hint">Le site n’est pas encore relié à la base de données (voir config.js).</p>'}
+else{
+const H={apikey:F.SUPABASE_ANON_KEY};if(F.SUPABASE_ANON_KEY.startsWith("eyJ"))H.Authorization="Bearer "+F.SUPABASE_ANON_KEY;
+fetch(F.SUPABASE_URL+"/rest/v1/products?select=*&hidden=eq.false&order=position.asc",{headers:H}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{P=j.map(r=>({id:r.id,name:r.name,desc:r.description,photo:r.photo_url,f:r.formats||[]})).filter(x=>x.f.length);render()}).catch(()=>{$("#flow").innerHTML='<p class="hint">La carte ne se charge pas pour le moment. Réessayez dans un instant.</p>'});
+}
+</script>
+</body>
+</html>
