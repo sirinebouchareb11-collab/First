@@ -51,7 +51,7 @@ data.session?load():login();
 function login(){A.innerHTML=`<h1>Espace gestion</h1><p class="hint">Connectez-vous pour gérer vos produits.</p><label>Email<input id="em" type="email" autocomplete="username"></label><label>Mot de passe<input id="pw" type="password" autocomplete="current-password"></label><p class="msg" id="msg"></p><p style="margin-top:18px"><button class="btn" data-login="1">Se connecter</button></p>`}
 async function load(){
 const {data,error}=await sb.from("products").select("*").order("position");
-if(error){A.innerHTML='<h1>Gestion des produits</h1><p class="hint">Impossible de charger les produits. Vérifiez supabase.sql et config.js.</p>';return}
+if(error){A.innerHTML='<h1>Gestion des produits</h1><p class="hint">Impossible de charger les produits. Vérifiez supabase.sql et config.js.</p><p class="hint">Détail : '+esc(error.message||error.code||"erreur inconnue")+'</p><p style="margin-top:14px"><button class="sm" data-out="1">Se déconnecter</button></p>';return}
 L=data||[];draw();
 }
 function draw(){
@@ -65,7 +65,7 @@ A.innerHTML=`<h1>${x.id?"Modifier le produit":"Nouveau produit"}</h1>
 <label>Nom<input id="an" value="${esc(x.name)}"></label>
 <label>Description<textarea id="ad" rows="3">${esc(x.description)}</textarea></label>
 <label>Photo<input id="ap" type="file" accept="image/*"></label>
-${imgOk(x.photo_url)?`<img class="ph" src="${imgOk(x.photo_url)}" alt="">`:""}
+${imgOk(x.photo_url)?`<img class="ph" src="${imgOk(x.photo_url)}" alt=""><p class="hint">Si la photo ne s’affiche pas, <a href="${imgOk(x.photo_url)}" target="_blank" rel="noopener">ouvrez-la ici</a> et envoyez-moi ce que vous voyez.</p>`:""}
 <p style="margin-top:20px;font-weight:700">Formats et prix</p>
 ${x.formats.map((f,i)=>`<div class="fr"><input data-fn="${i}" placeholder="Nom du format" value="${esc(f.n)}"><input data-fp="${i}" type="number" min="0" placeholder="Prix DA" value="${f.p||""}"><input class="w2" data-fd="${i}" placeholder="Description courte" value="${esc(f.d)}">${x.formats.length>1?`<button class="sm" data-rf="${i}">Retirer</button>`:""}</div>`).join("")}
 <p style="margin-top:10px"><button class="sm" data-af="1">Ajouter un format</button></p>
@@ -115,7 +115,7 @@ const blob=await shrink(e.target.files[0]),path=Date.now()+".jpg";
 const {error}=await sb.storage.from("photos").upload(path,blob,{contentType:"image/jpeg"});
 if(error)throw error;
 ED.photo_url=sb.storage.from("photos").getPublicUrl(path).data.publicUrl;form();say("Photo ajoutée.");
-}catch(er){say("La photo n’a pas pu être envoyée. Essayez une autre image.")}
+}catch(er){say("La photo n’a pas pu être envoyée : "+((er&&er.message)||"erreur inconnue"))}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw")document.querySelector("[data-login]").click()});
 init();
