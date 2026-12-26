@@ -27,7 +27,7 @@ input[type=checkbox]{width:auto;margin-right:8px}
 .fr{display:grid;grid-template-columns:1fr 110px;gap:8px;padding:12px;border:1.5px solid var(--line);border-radius:16px;margin-top:10px}
 .fr input{margin:0}.fr .w2{grid-column:1/-1}
 .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-top:12px}
-.msg{margin-top:14px;font-weight:700}
+.grip{display:grid;place-items:center;width:34px;height:48px;flex:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;opacity:.65;border-radius:10px}.grip:hover,.grip:focus-visible{opacity:1;background:var(--card)}.grip:active{cursor:grabbing}.grip svg{width:20px;height:20px;fill:currentColor}.pr.drag{background:var(--card);box-shadow:0 10px 28px rgba(0,0,0,.2);border-radius:16px;position:relative;z-index:2}.msg{margin-top:14px;font-weight:700}
 .bt{display:flex;justify-content:space-between;align-items:center;gap:10px}
 </style>
 </head>
@@ -56,8 +56,8 @@ L=data||[];draw();
 }
 function draw(){
 if(ED)return form();
-A.innerHTML=`<div class="bt"><h1>Mes produits</h1><button class="sm" data-out="1">Se déconnecter</button></div><p class="hint">Ajoutez vos douceurs avec photo, description et prix. Le site se met à jour tout de suite.</p><p style="margin:14px 0"><button class="btn" data-new="1">Ajouter un produit</button></p>`+
-L.map((x,i)=>`<div class="pr">${imgOk(x.photo_url)?`<img src="${imgOk(x.photo_url)}" alt="">`:"<i></i>"}<div><b>${esc(x.name)}</b>${x.hidden?" (masqué)":""}<small>${(x.formats||[]).map(f=>esc(f.n)+(f.p?" : "+money(f.p):"")).join(" · ")}</small><div class="act"><button class="sm" data-e="${i}">Modifier</button><button class="sm" data-hd="${i}">${x.hidden?"Afficher":"Masquer"}</button><button class="sm" data-d="${i}">${DEL===String(i)?"Confirmer la suppression":"Supprimer"}</button></div></div></div>`).join("")+`<p class="msg" id="msg"></p>`;
+A.innerHTML=`<div class="bt"><h1>Mes produits</h1><button class="sm" data-out="1">Se déconnecter</button></div><p class="hint">Ajoutez vos douceurs avec photo, description et prix. Le site se met à jour tout de suite. Glissez la poignée à gauche d’un produit pour changer l’ordre.</p><p style="margin:14px 0"><button class="btn" data-new="1">Ajouter un produit</button></p>`+
+L.map((x,i)=>`<div class="pr" data-id="${esc(x.id)}"><span class="grip" tabindex="0" role="button" aria-label="Glisser pour changer l’ordre" title="Glisser pour changer l’ordre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="5" r="1.9"/><circle cx="15" cy="5" r="1.9"/><circle cx="9" cy="12" r="1.9"/><circle cx="15" cy="12" r="1.9"/><circle cx="9" cy="19" r="1.9"/><circle cx="15" cy="19" r="1.9"/></svg></span>${imgOk(x.photo_url)?`<img src="${imgOk(x.photo_url)}" alt="">`:"<i></i>"}<div><b>${esc(x.name)}</b>${x.hidden?" (masqué)":""}<small>${(x.formats||[]).map(f=>esc(f.n)+(f.p?" : "+money(f.p):"")).join(" · ")}</small><div class="act"><button class="sm" data-e="${i}">Modifier</button><button class="sm" data-hd="${i}">${x.hidden?"Afficher":"Masquer"}</button><button class="sm" data-d="${i}">${DEL===String(i)?"Confirmer la suppression":"Supprimer"}</button></div></div></div>`).join("")+`<p class="msg" id="msg"></p>`;
 }
 function form(){
 const x=ED;
@@ -85,6 +85,51 @@ c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
 return new Promise(r=>c.toBlob(r,"image/jpeg",.85));
 }
 const pathOf=u=>((u||"").split("/object/public/photos/")[1]||"");
+let DR=null;
+async function applyOrder(ids){
+const by=Object.fromEntries(L.map(x=>[x.id,x]));
+const r=await Promise.all(ids.map((id,k)=>by[id]&&by[id].position===k+1?null:sb.from("products").update({position:k+1}).eq("id",id)));
+const bad=r.some(x=>x&&x.error);
+await load();say(bad?"Le changement d’ordre a échoué.":"Ordre enregistré.");
+}
+document.addEventListener("pointerdown",e=>{
+const g=e.target.closest&&e.target.closest(".grip");if(!g||(e.button&&e.button!==0))return;
+e.preventDefault();
+DR={row:g.closest(".pr"),id:e.pointerId,ids:L.map(x=>x.id)};
+DR.row.classList.add("drag");document.body.style.userSelect="none";
+try{g.setPointerCapture(e.pointerId)}catch(er){}
+});
+document.addEventListener("pointermove",e=>{
+if(!DR||e.pointerId!==DR.id)return;
+e.preventDefault();
+if(e.clientY<90)scrollBy(0,-14);else if(e.clientY>innerHeight-90)scrollBy(0,14);
+for(const r of document.querySelectorAll(".pr")){
+if(r===DR.row)continue;
+const b=r.getBoundingClientRect();
+if(e.clientY>b.top&&e.clientY<b.bottom){
+const mid=b.top+b.height/2;
+if(DR.row.compareDocumentPosition(r)&Node.DOCUMENT_POSITION_FOLLOWING){if(e.clientY>mid)DR.row.before(r)}
+else if(e.clientY<mid)DR.row.after(r);
+break;
+}
+}
+});
+function endDrag(e){
+if(!DR||e.pointerId!==DR.id)return;
+const d=DR;DR=null;d.row.classList.remove("drag");document.body.style.userSelect="";
+const ids=[...document.querySelectorAll(".pr")].map(r=>r.dataset.id);
+if(ids.join()!==d.ids.join())applyOrder(ids);
+}
+document.addEventListener("pointerup",endDrag);
+document.addEventListener("pointercancel",endDrag);
+document.addEventListener("keydown",e=>{
+const g=e.target.closest&&e.target.closest(".grip");
+if(!g||!["ArrowUp","ArrowDown"].includes(e.key))return;
+e.preventDefault();
+const ids=L.map(x=>x.id),i=ids.indexOf(g.closest(".pr").dataset.id),j=i+(e.key==="ArrowUp"?-1:1);
+if(j<0||j>=ids.length)return;
+[ids[i],ids[j]]=[ids[j],ids[i]];applyOrder(ids);
+});
 document.addEventListener("click",async e=>{
 const b=e.target.closest("button");if(!b)return;const D=b.dataset;
 if(D.login){const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});error?say("Email ou mot de passe incorrect."):load()}
