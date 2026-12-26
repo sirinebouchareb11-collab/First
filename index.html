@@ -88,27 +88,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <script src="config.js"></script>
 <script>
 const NUMERO=(window.FIRST||{}).NUMERO||""; // numéro WhatsApp au format 213XXXXXXXXX
-const PACK=[{id:"cadeau",n:"Boîte cadeau First",d:"Papier de soie et petit mot « Merci ! » dans la boîte."},{id:"simple",n:"Emballage simple",d:"Pour vous, sans coffret cadeau."}];
 let P=[];
-const s={step:1,item:"",fmt:"",qty:1,pack:"",note:"",date:"",nom:""};
+const s={step:1,item:"",fmt:"",qty:1,date:"",nom:"",tel:""};
 const $=q=>document.querySelector(q);
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=p=>p?String(p).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" DA":"";
 const itm=()=>P.find(x=>x.id===s.item);
 const fmtOf=()=>{const i=itm();return i&&i.f[+s.fmt]};
-const ok=()=>[0,!!itm(),!!fmtOf()&&s.qty>0,!!s.pack&&!!s.date,!!s.nom.trim()][s.step];
+const ok=()=>[0,!!itm(),!!fmtOf()&&s.qty>0,!!s.date,!!s.nom.trim()&&s.tel.replace(/\D/g,"").length>=8][s.step];
 const src=p=>/^https:\/\//.test(p||"")?esc(p):"";
 const opt=(a,id,n,d,on,extra,pr)=>`<button class="opt${on?" on":""}" data-${a}="${esc(id)}">${extra||""}<b><span>${esc(n)}</span>${pr?`<em>${pr}</em>`:""}</b><span>${esc(d)}</span></button>`;
 function render(){
 const dots=[1,2,3,4].map(i=>`<div class="dot ${i<s.step?"done":i===s.step?"now":""}">${i<s.step?"✓":i}</div>`).join('<div class="ln"></div>');
-const T=["","Choisissez votre douceur","Choisissez le format","Faites-en un cadeau","Votre commande"];
-const S=["","Chaque dessert est préparé à la commande.","Combien de personnes à table ?","Emballage, petit mot et date souhaitée.","Vérifiez, puis envoyez-la sur WhatsApp."];
+const T=["","Choisissez votre douceur","Choisissez le format","Quand le souhaitez-vous ?","Votre commande"];
+const S=["","Chaque dessert est préparé à la commande.","Combien de personnes à table ?","Choisissez la date de votre commande.","Vérifiez, puis envoyez-la sur WhatsApp."];
 let h=`<div class="prog">${dots}</div><div class="st">Étape ${s.step} sur 4</div><h2>${T[s.step]}</h2><p class="sub">${S[s.step]}</p>`;
 if(s.step>1)h+=`<button class="back" data-back="1">Retour</button>`;
 if(s.step===1)h+=P.length?P.map(k=>opt("item",k.id,k.name,k.desc,s.item===k.id,src(k.photo)?`<img class="ph" src="${src(k.photo)}" alt="">`:"")).join(""):'<p class="hint">De nouvelles douceurs arrivent bientôt.</p>';
 if(s.step===2)h+=`<p class="q">Quel format ?</p>`+itm().f.map((f,i)=>opt("fmt",i,f.n,f.d,s.fmt!==""&&+s.fmt===i,"",money(f.p))).join("")+`<p class="q">Combien ?</p><div class="qty"><button data-q="-1" aria-label="Moins">−</button>${s.qty}<button data-q="1" aria-label="Plus">+</button></div>`;
-if(s.step===3)h+=`<p class="q">Quel emballage ?</p>`+PACK.map(p=>opt("pack",p.id,p.n,p.d,s.pack===p.id)).join("")+`<label>Votre petit mot (facultatif)<textarea id="note" rows="2">${esc(s.note)}</textarea></label><label>Date souhaitée<input id="date" type="date" value="${esc(s.date)}"></label><p class="hint">Au moins 48 heures à l’avance.</p>`;
-if(s.step===4){const f=fmtOf();h+=`<div class="row"><span>${s.qty} × ${esc(itm().name)}, ${esc(f.n.toLowerCase())}</span></div><div class="row"><span>${esc(PACK.find(p=>p.id===s.pack).n)}</span></div><div class="row"><span>Pour le ${esc(s.date)}</span></div>${s.note?`<div class="row"><span>Petit mot : ${esc(s.note)}</span></div>`:""}<label>Votre prénom<input id="nom" autocomplete="given-name" value="${esc(s.nom)}"></label><p class="hint">Le prix et la livraison à Oran sont confirmés avec vous sur WhatsApp.</p>`}
+if(s.step===3)h+=`<label>Date souhaitée<input id="date" type="date" value="${esc(s.date)}"></label><p class="hint">Au moins 48 heures à l’avance.</p>`;
+if(s.step===4){const f=fmtOf();h+=`<div class="row"><span>${s.qty} × ${esc(itm().name)}, ${esc(f.n.toLowerCase())}</span></div><div class="row"><span>Pour le ${esc(s.date)}</span></div><label>Votre nom<input id="nom" autocomplete="name" value="${esc(s.nom)}"></label><label>Votre numéro de téléphone<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05 50 12 34 56" value="${esc(s.tel)}"></label><p class="hint">Le prix et la livraison à Oran sont confirmés avec vous sur WhatsApp.</p>`}
 $("#flow").innerHTML=h;
 const d=$("#date");if(d){const m=new Date();m.setDate(m.getDate()+2);d.min=m.toISOString().slice(0,10)}
 bar();
@@ -118,19 +117,18 @@ const f=fmtOf(),p=f&&f.p?money(f.p*s.qty):"Prix sur commande";
 $("#price").textContent=s.step>1&&f?p:"First";
 $("#stp").textContent=s.step>1&&f?s.qty+" × "+f.n:"Étape 1 sur 4";
 const g=$("#go");g.textContent=s.step===4?"Envoyer":"Continuer";g.classList.toggle("off",!ok());
-if(s.step===4&&ok()){const msg="Bonjour, je souhaite passer commande :\n- "+s.qty+" × "+itm().name+" ("+f.n+")\n- "+PACK.find(x=>x.id===s.pack).n+(s.note?"\n- Petit mot : "+s.note:"")+"\n\nDate souhaitée : "+s.date+"\nPrénom : "+s.nom+"\n\nMerci !";g.href="https://wa.me/"+NUMERO+"?text="+encodeURIComponent(msg);g.target="_blank";g.rel="noopener"}else{g.href="#";g.removeAttribute("target")}
+if(s.step===4&&ok()){const msg="Bonjour, je souhaite passer commande :\n- "+s.qty+" × "+itm().name+" ("+f.n+")\n\nDate souhaitée : "+s.date+"\nNom : "+s.nom+"\nTéléphone : "+s.tel+"\n\nMerci !";g.href="https://wa.me/"+NUMERO+"?text="+encodeURIComponent(msg);g.target="_blank";g.rel="noopener"}else{g.href="#";g.removeAttribute("target")}
 }
 document.addEventListener("click",e=>{
-const b=e.target.closest("[data-item],[data-fmt],[data-pack],[data-q],[data-back],#go");if(!b)return;
+const b=e.target.closest("[data-item],[data-fmt],[data-q],[data-back],#go");if(!b)return;
 const D=b.dataset,top=()=>window.scrollTo(0,document.getElementById("flow").offsetTop-20);
 if(D.item){if(s.item!==D.item){s.item=D.item;s.fmt=itm().f.length===1?"0":""}render()}
 else if(D.fmt!==undefined){s.fmt=D.fmt;render()}
-else if(D.pack){s.pack=D.pack;render()}
 else if(D.q){s.qty=Math.max(1,s.qty+ +D.q);render()}
 else if(D.back){s.step--;render();top()}
 else if(b.id==="go"){if(s.step<4){e.preventDefault();if(ok()){s.step++;render();top()}}else if(!ok())e.preventDefault()}
 });
-document.addEventListener("input",e=>{if(e.target.id==="note")s.note=e.target.value;if(e.target.id==="date")s.date=e.target.value;if(e.target.id==="nom")s.nom=e.target.value;if(["note","date","nom"].includes(e.target.id))bar()});
+document.addEventListener("input",e=>{if(e.target.id==="date")s.date=e.target.value;if(e.target.id==="nom")s.nom=e.target.value;if(e.target.id==="tel")s.tel=e.target.value;if(["date","nom","tel"].includes(e.target.id))bar()});
 $("#flow").innerHTML='<p class="hint">Chargement de la carte…</p>';bar();
 const F=window.FIRST||{};
 if(!F.SUPABASE_URL||!F.SUPABASE_ANON_KEY){$("#flow").innerHTML='<p class="hint">Le site n’est pas encore relié à la base de données (voir config.js).</p>'}
